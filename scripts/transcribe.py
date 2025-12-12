@@ -10,12 +10,6 @@ import os
 import sys
 from pathlib import Path
 
-from dotenv import load_dotenv
-
-# Load .env from project root
-project_root = Path(__file__).parent.parent
-load_dotenv(project_root / ".env")
-
 
 def format_timecode(seconds: float) -> str:
     """Convert seconds to HH:MM:SS.mmm timecode format."""

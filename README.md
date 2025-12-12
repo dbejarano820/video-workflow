@@ -4,8 +4,8 @@ AI-powered podcast editing workflow using Claude Code. Transcribes audio with sp
 
 ## Features
 
-- **Audio Transcription**: Uses WhisperX for accurate transcription with word-level timestamps
-- **Speaker Diarization**: Identifies different speakers using pyannote.audio
+- **Audio Transcription**: Uses faster-whisper for accurate transcription with timestamps
+- **Speaker Diarization**: Placeholder for future speaker identification
 - **Timeline Guide Generation**: AI-generated editing guides with shot recommendations, B-roll suggestions, and social media clip timestamps
 
 ## Setup
@@ -22,22 +22,6 @@ source venv/bin/activate
 ```bash
 pip install -r scripts/requirements.txt
 ```
-
-### 3. Configure environment
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and add your Hugging Face token:
-
-```
-HF_TOKEN=hf_xxxxxxxxxxxxxxxxxxxx
-```
-
-**Required**: Accept the model licenses on Hugging Face:
-- [pyannote/segmentation-3.0](https://huggingface.co/pyannote/segmentation-3.0)
-- [pyannote/speaker-diarization-3.1](https://huggingface.co/pyannote/speaker-diarization-3.1)
 
 ## Usage
 
@@ -120,8 +104,6 @@ video-workflow/
 ├── scripts/
 │   ├── requirements.txt
 │   └── transcribe.py            # Transcription script
-├── .env                         # Environment variables (not tracked)
-├── .env.example                 # Environment template
 └── README.md
 ```
 
@@ -129,7 +111,6 @@ video-workflow/
 
 - Python 3.10+
 - [Claude Code](https://claude.com/claude-code) for timeline guide generation
-- Hugging Face account (for speaker diarization models)
 - ~4GB disk space for Whisper models
 
 ## License
