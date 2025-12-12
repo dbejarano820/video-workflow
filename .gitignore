@@ -1,0 +1,23 @@
+# Environment
+.env
+venv/
+
+# Output files (generated)
+output/*.json
+output/*.md
+
+# Audio files (too large for git)
+audios/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
