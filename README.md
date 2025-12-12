@@ -1,116 +1,75 @@
 # Video Workflow
 
-AI-powered podcast editing workflow using Claude Code. Transcribes audio with speaker diarization and generates detailed timeline editing guides.
+Turn raw podcast audio into editor-ready timeline guides with AI.
 
-## Features
+## What It Does
 
-- **Audio Transcription**: Uses faster-whisper for accurate transcription with timestamps
-- **Speaker Diarization**: Placeholder for future speaker identification
-- **Timeline Guide Generation**: AI-generated editing guides with shot recommendations, B-roll suggestions, and social media clip timestamps
+1. **Transcribes** your audio using faster-whisper with precise timestamps
+2. **Analyzes** the conversation to identify topics, questions, and key moments
+3. **Generates** a detailed editing guide with shot recommendations, B-roll suggestions, and social media clip timestamps
 
-## Setup
-
-### 1. Create virtual environment
+## Quick Start
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 2. Install dependencies
-
-```bash
+# Setup
+python3 -m venv venv && source venv/bin/activate
 pip install -r scripts/requirements.txt
+
+# Run (in Claude Code)
+/timeline-guide audios/my-podcast.m4a
 ```
+
+## The Timeline Guide
+
+The generated guide gives your editor everything they need:
+
+| Time | Shot | Speaker | Topic | Notes |
+|------|------|---------|-------|-------|
+| 00:01:23 | FULL | Daniel | Intro | "Welcome to the show" |
+| 00:01:45 | REACTION | Luis | — | Nodding, engaged |
+| 00:02:10 | 2-SHOT | Both | Guest intro | [B-ROLL: company logo] |
+
+**Shot types:**
+- `FULL` - Focus on speaker
+- `REACTION` - Show listener's response
+- `2-SHOT` - Both speakers in frame
+- `CUT` - Remove this section
+
+**Also includes:**
+- Chapter markers for all topics discussed
+- B-roll suggestions with timestamps
+- Best moments for social media clips (with exact timestamps)
 
 ## Usage
 
-### Transcribe Audio
+### Full Workflow
 
 ```bash
-./venv/bin/python scripts/transcribe.py <audio-file>
+/timeline-guide audios/episode-42.m4a
 ```
 
-Options:
-- `--model`: Whisper model size (`tiny`, `base`, `small`, `medium`, `large-v2`, `large-v3`). Default: `base`
-- `--language`: Language code (e.g., `en`, `es`). Auto-detects if not specified
-- `--output-dir`: Output directory for transcript JSON. Default: `output`
+Transcribes the audio, then generates the timeline guide.
 
-Output is saved to `output/<filename>-transcript.json`
-
-### Generate Timeline Guide (Claude Code)
-
-Using the Claude Code slash command:
+### Skip Transcription
 
 ```bash
-# Full workflow (transcribe + generate guide)
-/timeline-guide audios/my-podcast.m4a
-
-# Skip transcription if transcript already exists
-/timeline-guide audios/my-podcast.m4a --skip-transcribe
+/timeline-guide audios/episode-42.m4a --skip-transcribe
 ```
 
-Output is saved to `output/<filename>-timeline-guide.md`
+Use an existing transcript from `output/`.
 
-## Output Format
+### Transcribe Only
 
-### Transcript JSON
-
-```json
-{
-  "audio_file": "audios/podcast.m4a",
-  "duration_sec": 2662.24,
-  "duration_formatted": "00:44:22",
-  "language": "es",
-  "segments": [
-    {
-      "start": 11.07,
-      "end": 13.51,
-      "start_timecode": "00:00:11.070",
-      "end_timecode": "00:00:13.510",
-      "duration_sec": 2.44,
-      "speaker": "SPEAKER_00",
-      "text": "Bueno, Luis, bienvenido, man."
-    }
-  ]
-}
+```bash
+./venv/bin/python scripts/transcribe.py audios/episode-42.m4a
 ```
 
-### Timeline Guide
-
-The generated markdown guide includes:
-
-- **Episode Information**: Duration, language, speakers
-- **Topic Summary**: Chapter markers for all topics discussed
-- **Edit Points Table**: Shot-by-shot breakdown with:
-  - `Time`: Timestamp
-  - `Shot`: FULL, REACTION, 2-SHOT, or CUT
-  - `Speaker`: Who is speaking
-  - `Topic`: What's being discussed
-  - `Notes`: Key quotes, B-roll suggestions
-- **B-Roll Suggestions**: Timestamps with footage recommendations
-- **Social Media Clips**: Best moments for short-form content
-- **Sections to Cut**: Pre-roll, technical breaks, post-roll
-
-## Project Structure
-
-```
-video-workflow/
-├── .claude/
-│   └── commands/
-│       └── timeline-guide.md    # Claude Code slash command
-├── audios/                      # Input audio files
-├── output/                      # Generated transcripts and guides
-├── scripts/
-│   ├── requirements.txt
-│   └── transcribe.py            # Transcription script
-└── README.md
-```
+Options: `--model` (tiny/base/small/medium/large-v2/large-v3), `--language` (en/es/etc)
 
 ## Requirements
 
 - Python 3.10+
-- [Claude Code](https://claude.com/claude-code) for timeline guide generation
+- [Claude Code](https://claude.com/claude-code)
 - ~4GB disk space for Whisper models
 
 ## License
