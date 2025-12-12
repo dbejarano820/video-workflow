@@ -21,13 +21,9 @@ Ask what language the timeline guide should be written in.
 Ask how many people are speaking in the podcast.
 - Options: "1 (Solo)", "2 (Interview)", "3+  (Panel)"
 
-### Question 3: Speaker Names (if 2+ speakers)
-If user selected 2 or more speakers, ask a follow-up question for speaker names/roles.
-- This should be a free-form text input where user can provide names like "Daniel (Host), Luis (Guest)"
-
 Store these answers and use them throughout the guide generation:
 - Write the guide in the selected language
-- Use the speaker names in the Edit Points Table instead of generic "SPEAKER_00"
+- Infer speaker names from the transcript content (introductions, how they address each other)
 - Adjust shot recommendations based on number of speakers (e.g., no REACTION shots for solo podcasts)
 
 ---
@@ -107,12 +103,12 @@ The table must have these columns with SPECIFIC allowed values:
 
 Create a markdown file **in the language selected by the user** with:
 
-1. **Header**: Episode name, duration, speakers identified (use the names provided by the user)
+1. **Header**: Episode name, duration, speakers identified (infer names from transcript)
 
 2. **Topic Summary**: Bulleted list of ALL major topics covered with timestamps (for chapter markers)
 
 3. **Edit Points Table**: The detailed edit-by-edit breakdown following the column definitions above
-   - Use speaker names from user input (e.g., "Daniel" instead of "SPEAKER_00")
+   - Use inferred speaker names (e.g., "Daniel" instead of "SPEAKER_00")
 
 4. **B-Roll Suggestions**: Consolidated list of all B-Roll opportunities with timestamps and footage ideas
 
